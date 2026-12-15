@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII Clip · Developed by Abdullah</title>
+<meta name="description" content="Turn a short video into ASCII art, right in your browser. Developed by Abdullah.">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ASCII<span>CLIP</span></h1>
+  <p class="brand">Developed by Abdullah</p>
+</header>
+
+<main>
+  <p class="intro">Turn a video of up to 15 seconds into moving text art. Your video stays on your device.</p>
+
+  <section id="drop" class="drop">
+    <label class="button primary">Choose a video
+      <input id="file" type="file" accept="video/*" hidden>
+    </label>
+    <button id="sample" class="button" type="button">Try a sample</button>
+    <p class="hint">or drop a file here</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="studio" hidden>
+    <div class="view">
+      <div class="stage"><canvas id="out"></canvas></div>
+      <div class="actions">
+        <button id="play" class="button" type="button">Pause</button>
+        <button id="video-btn" class="button primary" type="button">Download video</button>
+        <button id="gif-btn" class="button" type="button">Download GIF</button>
+      </div>
+      <p class="hint">Video keeps the sound and records in real time, so keep this tab open. GIF has no sound.</p>
+    </div>
+
+    <aside class="panel">
+      <h2>Looks</h2>
+      <div class="looks">
+        <button type="button" data-look="crimson" aria-pressed="true">Crimson</button>
+        <button type="button" data-look="silver" aria-pressed="false">Silver &amp; red</button>
+        <button type="button" data-look="matrix" aria-pressed="false">Matrix</button>
+        <button type="button" data-look="neon" aria-pressed="false">Neon dots</button>
+        <button type="button" data-look="name" aria-pressed="false">Word art</button>
+        <button type="button" data-look="ink" aria-pressed="false">Ink</button>
+      </div>
+
+      <h2>Style</h2>
+      <label>Characters
+        <select id="ramp">
+          <option value="shape">Detailed (matches shapes)</option>
+          <option value="braille">Braille dots</option>
+          <option value="matrix">Katakana rain</option>
+          <option value="word">Your word</option>
+          <option value=" .:-=+*#%@">Classic</option>
+          <option value=" ·•●">Dots</option>
+          <option value=" .·+*✦✶">Stars</option>
+          <option value=" ░▒▓█">Blocks</option>
+          <option value=" 01">Binary</option>
+        </select>
+      </label>
+      <label>Word for "Your word" <input id="word" type="text" maxlength="24" value="ABDULLAH"></label>
+      <label>Colour
+        <select id="mode">
+          <option value="crimson">Crimson</option>
+          <option value="silver">Silver with red</option>
+          <option value="color">Original colours</option>
+          <option value="ember">Ember</option>
+          <option value="neon">Neon</option>
+          <option value="ocean">Ocean</option>
+          <option value="gold">Gold</option>
+          <option value="green">Terminal green</option>
+          <option value="noir">Black and white</option>
+          <option value="paper">Ink on paper</option>
+        </select>
+      </label>
+      <label>Particles
+        <select id="particles">
+          <option value="none">None</option>
+          <option value="embers" selected>Embers</option>
+          <option value="petals">Petals</option>
+          <option value="rain">Rain</option>
+          <option value="snow">Snow</option>
+        </select>
+      </label>
+
+      <h2>Adjust</h2>
+      <label>Detail <input id="cols" type="range" min="60" max="220" step="2" value="140"></label>
+      <label>Contrast <input id="contrast" type="range" min="0.6" max="2.2" step="0.1" value="1.3"></label>
+      <label>Darken background <input id="black" type="range" min="0" max="0.6" step="0.02" value="0.12"></label>
+      <label class="check"><input id="cutout" type="checkbox"> Remove background (people)</label>
+      <label class="check"><input id="glow" type="checkbox" checked> Glow</label>
+      <label class="check"><input id="cinema" type="checkbox" checked> Cinema finish</label>
+      <label class="check"><input id="edges" type="checkbox"> Draw outlines</label>
+      <label class="check"><input id="sound" type="checkbox"> Play sound</label>
+    </aside>
+  </section>
+</main>
+
+<footer>© 2026 · Developed by Abdullah</footer>
+<script src="gif.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
